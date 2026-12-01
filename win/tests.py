@@ -95,6 +95,14 @@ class ContactViewTests(TestCase):
         self.assertEqual(notification.reply_to, ["ama@example.com"])
         self.assertIn("received and reserved", acknowledgement.body)
         self.assertIn("received and reserved", acknowledgement.alternatives[0][0])
+        self.assertIn(
+            "https://form.jotform.com/263337817236058",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263337817236058"',
+            acknowledgement.alternatives[0][0],
+        )
         for email_message in (notification, acknowledgement):
             self.assertEqual(email_message.from_email, "contact@example.com")
             self.assertEqual(len(email_message.alternatives), 1)
