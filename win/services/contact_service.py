@@ -17,6 +17,8 @@ DIVISION_LABELS = {
     "services": "WIN311 Services",
 }
 
+CLIENT_FORM_URL = "https://form.jotform.com/263337817236058"
+
 
 @dataclass(frozen=True)
 class ContactSubmissionResult:
@@ -65,6 +67,7 @@ def send_contact_emails(contact_message, request=None):
         "division_label": DIVISION_LABELS.get(
             contact_message.division, contact_message.division
         ),
+        "client_form_url": CLIENT_FORM_URL,
         "favicon_url": (
             request.build_absolute_uri(favicon_path) if request else favicon_path
         ),
