@@ -143,6 +143,115 @@ class ContactViewTests(TestCase):
         self.assertContains(response, "Our team will reply as soon as we can.")
         self.assertNotContains(response, 'id="contactForm"')
 
+    def test_web_development_enquiry_has_dedicated_form(self):
+        self.client.post(self.url, self.valid_data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263337817236058",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263337817236058"',
+            acknowledgement.alternatives[0][0],
+        )
+
+    def test_networking_enquiry_has_its_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "Networking",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263347795167067",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263347795167067"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263337817236058",
+            acknowledgement.body,
+        )
+
+    def test_ip_camera_installations_enquiry_has_its_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "IP Camera Installations",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263347891883069",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263347891883069"',
+            acknowledgement.alternatives[0][0],
+        )
+
+    def test_database_management_enquiry_has_its_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "Database Management",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263348051608053",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263348051608053"',
+            acknowledgement.alternatives[0][0],
+        )
+
+    def test_other_service_enquiry_does_not_have_a_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "IT Training",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertNotIn(
+            "https://form.jotform.com/263337817236058",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263337817236058"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263347795167067",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263347795167067"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263347891883069",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263347891883069"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263348051608053",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263348051608053"',
+            acknowledgement.alternatives[0][0],
+        )
+
     @patch("win.services.contact_service.get_connection")
     def test_smtp_failure_keeps_the_form_and_shows_an_error(self, get_connection):
         get_connection.return_value.send_messages.side_effect = SMTPServerDisconnected(

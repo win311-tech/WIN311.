@@ -18,6 +18,15 @@ DIVISION_LABELS = {
 }
 
 CLIENT_FORM_URL = "https://form.jotform.com/263337817236058"
+NETWORKING_FORM_URL = "https://form.jotform.com/263347795167067"
+IP_CAMERA_INSTALLATIONS_FORM_URL = "https://form.jotform.com/263347891883069"
+DATABASE_MANAGEMENT_FORM_URL = "https://form.jotform.com/263348051608053"
+SERVICE_FORM_URLS = {
+    "Web Development": CLIENT_FORM_URL,
+    "Networking": NETWORKING_FORM_URL,
+    "IP Camera Installations": IP_CAMERA_INSTALLATIONS_FORM_URL,
+    "Database Management": DATABASE_MANAGEMENT_FORM_URL,
+}
 
 
 @dataclass(frozen=True)
@@ -67,7 +76,7 @@ def send_contact_emails(contact_message, request=None):
         "division_label": DIVISION_LABELS.get(
             contact_message.division, contact_message.division
         ),
-        "client_form_url": CLIENT_FORM_URL,
+        "client_form_url": SERVICE_FORM_URLS.get(contact_message.category, ""),
         "favicon_url": (
             request.build_absolute_uri(favicon_path) if request else favicon_path
         ),

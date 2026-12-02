@@ -15,6 +15,7 @@
         </table>
         <h1 style="margin:0 0 18px;color:#000000;font-size:24px;line-height:1.25;">Thanks for getting in touch.</h1>
         <p style="margin:0;color:#000000;font-size:14px;line-height:1.7;">Hello {{ submission.name }}, we have received and reserved your enquiry. Our team will reply as soon as we can.</p>
+        {% if client_form_url %}
         <p style="margin:20px 0 12px;color:#000000;font-size:14px;line-height:1.7;">Ready to take the next step? Complete our client form:</p>
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="border-collapse:separate;margin:0 0 4px;">
             <tr>
@@ -23,6 +24,7 @@
                 </td>
             </tr>
         </table>
+        {% endif %}
         <h2 style="margin:24px 0 8px;color:#000000;font-size:15px;">Your message</h2>
         <p style="margin:0;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;font-size:14px;line-height:1.7;">{{ submission.message }}</p>
         <p style="margin:26px 0 0;color:#333333;font-size:12px;">WIN311 · Engineering Intelligent Systems for the Future</p>
