@@ -23,6 +23,7 @@ IP_CAMERA_INSTALLATIONS_FORM_URL = "https://form.jotform.com/263358298645068"
 DATABASE_MANAGEMENT_FORM_URL = "https://form.jotform.com/263357933477066"
 SYSTEM_DESIGNS_FORM_URL = "https://form.jotform.com/263358938095068"
 IT_TRAINING_FORM_URL = "https://form.jotform.com/263359098833066"
+IT_MONITORING_FORM_URL = "https://form.jotform.com/263358424713055"
 SERVICE_FORM_URLS = {
     "Web Development": CLIENT_FORM_URL,
     "Networking": NETWORKING_FORM_URL,
@@ -30,6 +31,7 @@ SERVICE_FORM_URLS = {
     "Database Management": DATABASE_MANAGEMENT_FORM_URL,
     "System Designs and Architecture": SYSTEM_DESIGNS_FORM_URL,
     "IT Training": IT_TRAINING_FORM_URL,
+    "IT Monitoring": IT_MONITORING_FORM_URL,
 }
 
 

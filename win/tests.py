@@ -245,6 +245,23 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
 
+    def test_it_monitoring_enquiry_has_its_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "IT Monitoring",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263358424713055",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263358424713055"',
+            acknowledgement.alternatives[0][0],
+        )
+
     def test_other_service_enquiry_does_not_have_a_dedicated_form(self):
         data = {
             **self.valid_data,
@@ -299,6 +316,14 @@ class ContactViewTests(TestCase):
         )
         self.assertNotIn(
             'href="https://form.jotform.com/263359098833066"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263358424713055",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263358424713055"',
             acknowledgement.alternatives[0][0],
         )
 
