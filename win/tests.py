@@ -165,11 +165,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263347795167067",
+            "https://form.jotform.com/263357755240056",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263347795167067"',
+            'href="https://form.jotform.com/263357755240056"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
@@ -186,11 +186,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263347891883069",
+            "https://form.jotform.com/263358298645068",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263347891883069"',
+            'href="https://form.jotform.com/263358298645068"',
             acknowledgement.alternatives[0][0],
         )
 
@@ -203,18 +203,52 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263348051608053",
+            "https://form.jotform.com/263357933477066",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263348051608053"',
+            'href="https://form.jotform.com/263357933477066"',
+            acknowledgement.alternatives[0][0],
+        )
+
+    def test_system_design_enquiry_has_its_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "System Designs and Architecture",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263358938095068",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263358938095068"',
+            acknowledgement.alternatives[0][0],
+        )
+
+    def test_it_training_enquiry_has_its_dedicated_form(self):
+        data = {
+            **self.valid_data,
+            "category": "IT Training",
+        }
+        self.client.post(self.url, data)
+
+        acknowledgement = mail.outbox[0]
+        self.assertIn(
+            "https://form.jotform.com/263359098833066",
+            acknowledgement.body,
+        )
+        self.assertIn(
+            'href="https://form.jotform.com/263359098833066"',
             acknowledgement.alternatives[0][0],
         )
 
     def test_other_service_enquiry_does_not_have_a_dedicated_form(self):
         data = {
             **self.valid_data,
-            "category": "IT Training",
+            "category": "Project Management",
         }
         self.client.post(self.url, data)
 
@@ -228,27 +262,43 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263347795167067",
+            "https://form.jotform.com/263357755240056",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263347795167067"',
+            'href="https://form.jotform.com/263357755240056"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263347891883069",
+            "https://form.jotform.com/263358298645068",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263347891883069"',
+            'href="https://form.jotform.com/263358298645068"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263348051608053",
+            "https://form.jotform.com/263357933477066",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263348051608053"',
+            'href="https://form.jotform.com/263357933477066"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263358938095068",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263358938095068"',
+            acknowledgement.alternatives[0][0],
+        )
+        self.assertNotIn(
+            "https://form.jotform.com/263359098833066",
+            acknowledgement.body,
+        )
+        self.assertNotIn(
+            'href="https://form.jotform.com/263359098833066"',
             acknowledgement.alternatives[0][0],
         )
 
