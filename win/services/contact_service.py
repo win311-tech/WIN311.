@@ -18,14 +18,18 @@ DIVISION_LABELS = {
 }
 
 CLIENT_FORM_URL = "https://form.jotform.com/263337817236058"
-NETWORKING_FORM_URL = "https://form.jotform.com/263347795167067"
-IP_CAMERA_INSTALLATIONS_FORM_URL = "https://form.jotform.com/263347891883069"
-DATABASE_MANAGEMENT_FORM_URL = "https://form.jotform.com/263348051608053"
+NETWORKING_FORM_URL = "https://form.jotform.com/263357755240056"
+IP_CAMERA_INSTALLATIONS_FORM_URL = "https://form.jotform.com/263358298645068"
+DATABASE_MANAGEMENT_FORM_URL = "https://form.jotform.com/263357933477066"
+SYSTEM_DESIGNS_FORM_URL = "https://form.jotform.com/263358938095068"
+IT_TRAINING_FORM_URL = "https://form.jotform.com/263359098833066"
 SERVICE_FORM_URLS = {
     "Web Development": CLIENT_FORM_URL,
     "Networking": NETWORKING_FORM_URL,
     "IP Camera Installations": IP_CAMERA_INSTALLATIONS_FORM_URL,
     "Database Management": DATABASE_MANAGEMENT_FORM_URL,
+    "System Designs and Architecture": SYSTEM_DESIGNS_FORM_URL,
+    "IT Training": IT_TRAINING_FORM_URL,
 }
 
 
