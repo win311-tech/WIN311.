@@ -237,11 +237,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263359098833066",
+            "https://form.jotform.com/win311/win311",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263359098833066"',
+            'href="https://form.jotform.com/win311/win311"',
             acknowledgement.alternatives[0][0],
         )
 
@@ -311,11 +311,11 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263359098833066",
+            "https://form.jotform.com/win311/win311",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263359098833066"',
+            'href="https://form.jotform.com/win311/win311"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
