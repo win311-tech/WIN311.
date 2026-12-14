@@ -18,7 +18,7 @@ DIVISION_LABELS = {
 }
 
 CLIENT_FORM_URL = "https://form.jotform.com/263337817236058"
-NETWORKING_FORM_URL = "https://form.jotform.com/263357755240056"
+NETWORKING_FORM_URL = "https://form.jotform.com/263474409468064"
 IP_CAMERA_INSTALLATIONS_FORM_URL = "https://form.jotform.com/263358298645068"
 DATABASE_MANAGEMENT_FORM_URL = "https://form.jotform.com/263357933477066"
 SYSTEM_DESIGNS_FORM_URL = "https://form.jotform.com/263358938095068"
