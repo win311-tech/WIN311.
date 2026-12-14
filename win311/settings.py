@@ -11,6 +11,7 @@ import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
 
+
 # -------------------------------
 # Base directory of the project
 # -------------------------------
