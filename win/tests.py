@@ -186,11 +186,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263358298645068",
+            "https://form.jotform.com/263477164872064",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263358298645068"',
+            'href="https://form.jotform.com/263477164872064"',
             acknowledgement.alternatives[0][0],
         )
 
@@ -220,11 +220,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263358938095068",
+            "https://form.jotform.com/263475298911064",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263358938095068"',
+            'href="https://form.jotform.com/263475298911064"',
             acknowledgement.alternatives[0][0],
         )
 
@@ -287,11 +287,11 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263358298645068",
+            "https://form.jotform.com/263477164872064",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263358298645068"',
+            'href="https://form.jotform.com/263477164872064"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
@@ -303,11 +303,11 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263358938095068",
+            "https://form.jotform.com/263475298911064",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263358938095068"',
+            'href="https://form.jotform.com/263475298911064"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
