@@ -17,10 +17,9 @@ DIVISION_LABELS = {
     "services": "WIN311 Services",
 }
 
-CLIENT_FORM_URL = "https://form.jotform.com/263337817236058"
+CLIENT_FORM_URL = "https://form.jotform.com/263477150244052"
 NETWORKING_FORM_URL = "https://form.jotform.com/263474409468064"
 IP_CAMERA_INSTALLATIONS_FORM_URL = "https://form.jotform.com/263477164872064"
-DATABASE_MANAGEMENT_FORM_URL = "https://form.jotform.com/263477150244052"
 SYSTEM_DESIGNS_FORM_URL = "https://form.jotform.com/263475298911064"
 IT_TRAINING_FORM_URL = "https://form.jotform.com/win311/win311"
 IT_MONITORING_FORM_URL = "https://form.jotform.com/263358424713055"
@@ -28,7 +27,6 @@ SERVICE_FORM_URLS = {
     "Web Development": CLIENT_FORM_URL,
     "Networking": NETWORKING_FORM_URL,
     "IP Camera Installations": IP_CAMERA_INSTALLATIONS_FORM_URL,
-    "Database Management": DATABASE_MANAGEMENT_FORM_URL,
     "System Designs and Architecture": SYSTEM_DESIGNS_FORM_URL,
     "IT Training": IT_TRAINING_FORM_URL,
     "IT Monitoring": IT_MONITORING_FORM_URL,

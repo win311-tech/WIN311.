@@ -96,11 +96,11 @@ class ContactViewTests(TestCase):
         self.assertIn("received and reserved", acknowledgement.body)
         self.assertIn("received and reserved", acknowledgement.alternatives[0][0])
         self.assertIn(
-            "https://form.jotform.com/263337817236058",
+            "https://form.jotform.com/263477150244052",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263337817236058"',
+            'href="https://form.jotform.com/263477150244052"',
             acknowledgement.alternatives[0][0],
         )
         for email_message in (notification, acknowledgement):
@@ -148,11 +148,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertIn(
-            "https://form.jotform.com/263337817236058",
+            "https://form.jotform.com/263477150244052",
             acknowledgement.body,
         )
         self.assertIn(
-            'href="https://form.jotform.com/263337817236058"',
+            'href="https://form.jotform.com/263477150244052"',
             acknowledgement.alternatives[0][0],
         )
 
@@ -173,7 +173,7 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
-            "https://form.jotform.com/263337817236058",
+            "https://form.jotform.com/263477150244052",
             acknowledgement.body,
         )
 
@@ -194,7 +194,7 @@ class ContactViewTests(TestCase):
             acknowledgement.alternatives[0][0],
         )
 
-    def test_database_management_enquiry_has_its_dedicated_form(self):
+    def test_database_management_enquiry_does_not_have_a_dedicated_form(self):
         data = {
             **self.valid_data,
             "category": "Database Management",
@@ -202,11 +202,11 @@ class ContactViewTests(TestCase):
         self.client.post(self.url, data)
 
         acknowledgement = mail.outbox[0]
-        self.assertIn(
+        self.assertNotIn(
             "https://form.jotform.com/263477150244052",
             acknowledgement.body,
         )
-        self.assertIn(
+        self.assertNotIn(
             'href="https://form.jotform.com/263477150244052"',
             acknowledgement.alternatives[0][0],
         )
@@ -271,11 +271,11 @@ class ContactViewTests(TestCase):
 
         acknowledgement = mail.outbox[0]
         self.assertNotIn(
-            "https://form.jotform.com/263337817236058",
+            "https://form.jotform.com/263477150244052",
             acknowledgement.body,
         )
         self.assertNotIn(
-            'href="https://form.jotform.com/263337817236058"',
+            'href="https://form.jotform.com/263477150244052"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
@@ -292,14 +292,6 @@ class ContactViewTests(TestCase):
         )
         self.assertNotIn(
             'href="https://form.jotform.com/263477164872064"',
-            acknowledgement.alternatives[0][0],
-        )
-        self.assertNotIn(
-            "https://form.jotform.com/263477150244052",
-            acknowledgement.body,
-        )
-        self.assertNotIn(
-            'href="https://form.jotform.com/263477150244052"',
             acknowledgement.alternatives[0][0],
         )
         self.assertNotIn(
